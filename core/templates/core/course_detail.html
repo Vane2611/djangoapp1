@@ -1,0 +1,7 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h2>{{ object.title }}</h2>
+<p><strong>Description:</strong> {{ object.description }}</p>
+<p><strong>Duration:</strong> {{ object.duration }} hours</p>
+<a href="{% url 'course-list' %}" class="btn btn-secondary">Back to Courses</a>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h2>{{ object.name }}</h2>
+<p><strong>Bio:</strong> {{ object.bio }}</p>
+<p><strong>Experience:</strong> {{ object.experience_years }} years</p>
+<a href="{% url 'trainer-list' %}" class="btn btn-secondary">Back to Trainers</a>
+{% endblock %}

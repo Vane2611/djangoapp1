@@ -1,0 +1,15 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h2>Announcements</h2>
+<a href="{% url 'announcement-create' %}" class="btn btn-primary mb-3">Add Announcement</a>
+<ul class="list-group">
+    {% for announcement in object_list %}
+    <li class="list-group-item">
+        <a href="{% url 'announcement-detail' announcement.pk %}">{{ announcement.title }}</a>
+        <span class="text-muted float-end">{{ announcement.date_posted }}</span>
+    </li>
+    {% empty %}
+    <li class="list-group-item">No announcements yet.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h2>Trainers</h2>
+<a href="{% url 'trainer-create' %}" class="btn btn-primary mb-3">Add Trainer</a>
+<ul class="list-group">
+    {% for trainer in object_list %}
+    <li class="list-group-item">
+        <a href="{% url 'trainer-detail' trainer.pk %}">{{ trainer.name }}</a>
+    </li>
+    {% empty %}
+    <li class="list-group-item">No trainers available.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

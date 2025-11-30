@@ -1,0 +1,7 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h2>{{ object.title }}</h2>
+<p>{{ object.message }}</p>
+<p><small>Posted on: {{ object.date_posted }}</small></p>
+<a href="{% url 'announcement-list' %}" class="btn btn-secondary">Back to Announcements</a>
+{% endblock %}

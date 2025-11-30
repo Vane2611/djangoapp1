@@ -1,0 +1,14 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h2>Courses</h2>
+<a href="{% url 'course-create' %}" class="btn btn-primary mb-3">Add Course</a>
+<ul class="list-group">
+    {% for course in object_list %}
+    <li class="list-group-item">
+        <a href="{% url 'course-detail' course.pk %}">{{ course.title }}</a>
+    </li>
+    {% empty %}
+    <li class="list-group-item">No courses available.</li>
+    {% endfor %}
+</ul>
+{% endblock %}
